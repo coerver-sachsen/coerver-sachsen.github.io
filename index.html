@@ -188,7 +188,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--white);border-bott
 .media .photo{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--lime-soft)}
 .media .photo img{width:100%;height:100%;object-fit:cover}
 .sticker{position:absolute;pointer-events:none;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
-.sticker.stempel{width:min(46%,250px);left:-28px;bottom:-34px;background:var(--white);padding:10px 14px;border-radius:14px;animation:stempel 7s ease-in-out infinite}
+.sticker.stempel{width:min(46%,250px);left:-28px;bottom:-34px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));animation:stempel 7s ease-in-out infinite}
 @keyframes stempel{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(4deg) translateY(-6px)}}
 .sticker.drehen{width:min(34%,170px);left:-26px;top:-30px;animation:drehen 26s linear infinite}
 @keyframes drehen{to{transform:rotate(360deg)}}
@@ -202,7 +202,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--white);border-bott
   .rows{padding-block:64px;gap:76px}
   .row{grid-template-columns:1fr;gap:34px}
   .row.flip .media{order:0}
-  .sticker.stempel{left:-6px;bottom:-26px;width:42%;padding:6px 9px}
+  .sticker.stempel{left:-6px;bottom:-26px;width:42%}
   .sticker.drehen{left:-6px;top:-22px;width:28%}
 }
 
@@ -239,6 +239,10 @@ header.site{position:sticky;top:0;z-index:50;background:var(--white);border-bott
 @keyframes puls{50%{opacity:.25}}
 .chip.soon{background:#fff1c7;color:#6b5000}
 .chip.full{background:#fbe2df;color:var(--alert)}
+.chip.few{background:#ffe4cc;color:#8a3b00;white-space:normal;line-height:1.25;padding:4px 10px}
+.camp .side .chip.few{max-width:min(230px,52vw);text-align:left}
+.chip.few::before{content:"";width:8px;height:8px;border-radius:50%;background:#e26a00;animation:puls 1.6s ease-in-out infinite}
+.knapp{font-weight:700;color:#8a3b00;background:#ffe4cc;padding:9px 12px;border-radius:var(--r);font-size:.95rem}
 .chip.past{background:#ecede8;color:var(--muted)}
 .camp.past{background:#fbfbf8}
 .camp.past .date{background:#62665d}
@@ -347,7 +351,7 @@ footer h4{font-family:var(--head);text-transform:uppercase;font-size:1.2rem;colo
 footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--lime)}
-footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14px;border-radius:var(--r)}
+footer .wordmark{width:220px;margin-bottom:16px}
 .legal{border-top:1px solid rgba(255,255,255,.12);padding-block:18px;font-size:.85rem;color:rgba(255,255,255,.6)}
 .legal .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:860px){footer .wrap.cols{grid-template-columns:1fr 1fr}}
@@ -452,15 +456,220 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
 
 .testmodus{background:#fff3c4;color:#5b4b00;font-size:.85rem;font-weight:600;text-align:center;padding:7px 16px}
 
+/* ===== Saison-Designs (Auswahl im Sheet, Blatt "Einstellungen", Zeile "design") ===== */
+.saison{overflow:hidden;white-space:nowrap;font-family:var(--head);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.6px;font-size:1.08rem;line-height:1.2;position:relative;background:var(--lime);color:var(--black)}
+.saison .track{display:inline-flex;animation:laufen var(--dauer,40s) linear infinite;padding-block:9px}
+.saison .track span{display:inline-flex;align-items:center;gap:24px;padding-inline:12px}
+.saison .track span::after{content:"";width:18px;height:18px;flex:none;background:var(--icon,none) center/contain no-repeat}
+.saison .track span:nth-child(even)::after{background-image:var(--icon2,var(--icon,none))}
+[data-thema="standard"] .saison .track span::after{width:9px;height:9px;background:var(--black);transform:rotate(45deg)}
+[data-thema="weihnachten"] .saison{background:linear-gradient(90deg,#8e0d24,#b8142f 50%,#8e0d24);color:#fff;--icon:url(bilder/saison/icon-stern.svg);--icon2:url(bilder/saison/icon-schneeflocke.svg)}
+[data-thema="winter"] .saison{background:linear-gradient(90deg,#0f3554,#1b5a85 50%,#0f3554);color:#eaf6ff;--icon:url(bilder/saison/icon-schneeflocke.svg)}
+[data-thema="ostern"] .saison{background:#f4f8e6;color:var(--lime-dark);border-bottom:1px solid var(--line);font-size:1rem;--icon:url(bilder/saison/icon-ei.svg)}
+[data-thema="halloween"] .saison{background:#1b1022;color:#ff9a3c;--icon:url(bilder/saison/icon-kuerbis.svg)}
+[data-thema="blackweek"] .saison{background:#000;color:var(--lime);font-size:1rem;letter-spacing:2px}
+[data-thema="blackweek"] .saison .track span::after{width:8px;height:8px;background:#fff;transform:rotate(45deg)}
+@media (max-width:640px){.saison{font-size:.95rem}.saison .track{padding-block:7px}.saison .track span{gap:18px;padding-inline:9px}.saison .track span::after{width:15px;height:15px}}
+
+/* Deko-Elemente: standardmäßig unsichtbar */
+.deko{display:none;position:absolute;pointer-events:none;background:center/contain no-repeat}
+.brand{position:relative;isolation:isolate}
+.brand img{position:relative;z-index:1}
+.hero-art .badge{position:relative;width:min(400px,100%);animation:float 6s ease-in-out infinite;isolation:isolate}
+.hero-art .badge img{width:100%;animation:none;position:relative;z-index:1}
+.intro .wm{position:relative;display:block;width:min(360px,80%)}
+.intro .wm .wordmark{width:100%}
+.schneedecke{display:none;position:absolute;left:0;right:0;height:26px;background:url(bilder/saison/schneedecke.svg) repeat-x;background-size:160px 26px;pointer-events:none;z-index:2}
+.hero>.schneedecke,.detail-hero>.schneedecke{bottom:-2px}
+footer{position:relative}
+footer>.schneedecke{top:-22px}
+.schnee{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+.bw-band{display:none}
+@media (max-width:820px){.hero-art .badge{width:min(170px,46vw)}}
+
+/* Weihnachten: Weihnachtsmütze auf den Logos, Schnee, verschneite Kanten und Knöpfe */
+[data-thema="weihnachten"] .deko.kopf{display:block;z-index:2;background-image:url(bilder/saison/muetze-weihnachten.svg)}
+[data-thema="weihnachten"] .brand .deko.kopf{width:42px;height:31px;left:-13px;top:-14px;transform:rotate(-24deg)}
+[data-thema="weihnachten"] .badge .deko.kopf{width:50%;aspect-ratio:230/170;right:-13%;top:-17%;transform:rotate(22deg)}
+[data-thema="weihnachten"] .wm .deko.kopf{width:19%;aspect-ratio:230/170;left:-6%;top:-38%;transform:rotate(-20deg)}
+/* Winter: Bommelmütze und Schlitten */
+[data-thema="winter"] .deko.kopf{display:block;z-index:2;background-image:url(bilder/saison/muetze-winter.svg)}
+[data-thema="winter"] .brand .deko.kopf{width:36px;height:31px;left:5px;top:-15px}
+[data-thema="winter"] .badge .deko.kopf{width:46%;aspect-ratio:220/190;left:27%;top:-19%}
+[data-thema="winter"] :is(.hero,.detail-hero) .deko.schlitten{display:block;width:130px;aspect-ratio:260/140;left:0;bottom:6px;z-index:3;background-image:url(bilder/saison/schlitten.svg);animation:rodeln 24s linear infinite;transform:translateX(105vw)}
+@keyframes rodeln{0%{transform:translateX(105vw)}48%,100%{transform:translateX(-160px)}}
+:is([data-thema="weihnachten"],[data-thema="winter"]) .schneedecke{display:block}
+:is([data-thema="weihnachten"],[data-thema="winter"]) .btn{position:relative}
+:is([data-thema="weihnachten"],[data-thema="winter"]) .btn:not(.ghost):not(.line)::before{content:"";position:absolute;left:7px;right:9px;top:-6px;height:11px;background:#fff;border-radius:10px 14px 6px 8px/9px 10px 4px 4px;box-shadow:0 2px 0 rgba(150,175,200,.55),6px -2px 0 -2px #fff,-5px -1px 0 -3px #fff;pointer-events:none}
+/* Ostern: Hasenohren hinter den Logos und Ostereier am Abzeichen */
+[data-thema="ostern"] .deko.hinten{display:block;z-index:0;background-image:url(bilder/saison/hasenohren.svg)}
+[data-thema="ostern"] .brand .deko.hinten{width:30px;height:35px;left:8px;top:-16px}
+[data-thema="ostern"] .badge .deko.hinten{width:40%;aspect-ratio:200/230;left:30%;top:-27%}
+[data-thema="ostern"] .badge .deko.unten{display:block;z-index:2;width:46%;aspect-ratio:260/150;left:-10%;bottom:-6%;background-image:url(bilder/saison/eier.svg)}
+/* Halloween: Hexenhut und Kürbis am Abzeichen */
+[data-thema="halloween"] .badge .deko.kopf{display:block;z-index:2;width:56%;aspect-ratio:230/200;left:24%;top:-31%;transform:rotate(-8deg);background-image:url(bilder/saison/hexenhut.svg)}
+[data-thema="halloween"] .badge .deko.unten{display:block;z-index:2;width:26%;aspect-ratio:28/26;left:-4%;bottom:0;background-image:url(bilder/saison/icon-kuerbis.svg)}
+
+/* ===== Saison-Deko weiter unten auf der Seite ===== */
+.intro,.pillars,.camps,.page{position:relative}
+.page>:not(.deko){position:relative;z-index:1}
+.page .deko.links{display:none!important}
+.page .deko.ecke{top:0}
+/* Fotos-Seite: Kugeln und Schneeflocke hängen vor dem Zugangscode-Kasten */
+.code-form{position:relative}
+.code-form .deko.kasten{z-index:3}
+:is([data-thema="weihnachten"],[data-thema="winter"]) .page .deko.ecke{display:none!important}
+[data-thema="weihnachten"] .code-form .deko.kasten{display:block;width:130px;aspect-ratio:240/230;right:16px;bottom:calc(100% - 34px);background-image:url(bilder/saison/kugeln.svg)}
+[data-thema="winter"] .code-form .deko.kasten{display:block;width:64px;aspect-ratio:1;right:-16px;top:-26px;background-image:url(bilder/saison/flocke-blau.svg);animation:drehen 40s linear infinite}
+@media (max-width:640px){
+  [data-thema="weihnachten"] .code-form .deko.kasten{width:84px;right:8px;bottom:calc(100% - 36px)}
+  [data-thema="winter"] .code-form .deko.kasten{width:50px;right:-8px;top:-22px}
+}
+.pillars>.wrap,.camps>.wrap,.intro>.wrap{position:relative;z-index:1}
+.signup .wiggle{position:relative;isolation:isolate}
+.signup .wiggle img{width:100%;position:relative;z-index:1}
+.signup>.schneedecke{bottom:-2px}
+.signup .bw-band{top:22px;right:-62px}
+.eiszapfen{display:none;position:relative;z-index:3;height:34px;margin-bottom:-34px;background:url(bilder/saison/eiszapfen.svg) repeat-x;background-size:160px 34px;pointer-events:none}
+:is(.intro,.page) .deko.ecke{top:18px;width:150px;aspect-ratio:1}
+:is(.intro,.page) .deko.links{left:max(12px,calc(50% - 560px))}
+:is(.intro,.page) .deko.rechts{right:max(12px,calc(50% - 560px))}
+.titel-deko{position:relative;width:fit-content;max-width:100%}
+.titel-deko .deko.figur{left:calc(100% + 16px);bottom:-4px;width:84px;z-index:2}
+.camps .deko.netz,.pillars .deko.netz{top:0;width:190px;aspect-ratio:1;z-index:0}
+.pillars .deko.netz{left:0}
+.camps .deko.netz{right:0;transform:scaleX(-1)}
+@media (max-width:760px){
+  :is(.intro,.page) .deko.ecke{width:74px;top:10px}
+  .titel-deko .deko.figur{width:56px;left:calc(100% + 10px)}
+  .camps .deko.netz,.pillars .deko.netz{width:110px}
+}
+/* Weihnachten */
+[data-thema="weihnachten"] .signup .deko.kopf{width:78%;aspect-ratio:230/170;left:-24%;top:-20%;transform:rotate(-24deg)}
+[data-thema="weihnachten"] :is(.intro,.page) .deko.ecke{display:block;top:0;background-image:url(bilder/saison/kugeln.svg);aspect-ratio:240/230}
+[data-thema="weihnachten"] :is(.intro,.page) .deko.rechts{transform:scaleX(-1)}
+[data-thema="weihnachten"] .titel-deko .deko.figur{display:block;aspect-ratio:180/170;background-image:url(bilder/saison/geschenk.svg)}
+/* Winter */
+[data-thema="winter"] .signup .deko.kopf{width:66%;aspect-ratio:220/190;left:17%;top:-30%}
+[data-thema="winter"] .eiszapfen{display:block}
+[data-thema="winter"] :is(.intro,.page) .deko.ecke{display:block;width:110px;top:40px;background-image:url(bilder/saison/flocke-blau.svg);opacity:.75;animation:drehen 40s linear infinite}
+[data-thema="winter"] :is(.intro,.page) .deko.rechts{width:76px;top:90px}
+[data-thema="winter"] .titel-deko .deko.figur{display:block;width:70px;aspect-ratio:170/246;bottom:-8px;background-image:url(bilder/saison/schneemann.svg)}
+@media (max-width:760px){[data-thema="winter"] :is(.intro,.page) .deko.ecke{width:50px;top:14px}[data-thema="winter"] :is(.intro,.page) .deko.rechts{width:38px;top:22px}[data-thema="winter"] .titel-deko .deko.figur{width:46px}}
+/* Ostern */
+[data-thema="ostern"] .signup .deko.hinten{display:block;z-index:0;width:56%;aspect-ratio:200/230;left:22%;top:-34%;background-image:url(bilder/saison/hasenohren.svg)}
+[data-thema="ostern"] .titel-deko .deko.figur{display:block;width:96px;aspect-ratio:170/160;bottom:-6px;background-image:url(bilder/saison/hase.svg)}
+[data-thema="ostern"] .detail-hero .deko.ei-klein{display:block;right:max(14px,calc(50% - 580px));bottom:10px;width:120px;aspect-ratio:260/150;background-image:url(bilder/saison/eier.svg);z-index:2}
+[data-thema="ostern"] .pillars .deko.ei-klein{display:block;right:max(14px,calc(50% - 580px));bottom:18px;width:84px;aspect-ratio:260/150;background-image:url(bilder/saison/eier.svg);z-index:2}
+@media (max-width:760px){[data-thema="ostern"] .titel-deko .deko.figur{width:62px}[data-thema="ostern"] .pillars .deko.ei-klein{width:64px;bottom:10px}}
+/* Black Week */
+[data-thema="blackweek"] .signup .bw-band{display:block}
+
+/* Halloween: ganze Seite dunkler */
+[data-thema="halloween"]{--white:#17121d;--paper:#1f1828;--ink:#eee8f5;--muted:#b9afc7;--line:#3a2f48;--lime-soft:#2a2234;--lime-dark:#ff9a3c;color-scheme:dark}
+[data-thema="halloween"] body{background:radial-gradient(1200px 600px at 50% 0,rgba(110,40,140,.18),transparent) ,var(--white)}
+[data-thema="halloween"] header.site{border-bottom-color:#2c2238}
+[data-thema="halloween"] .burger span{background:var(--ink)}
+[data-thema="halloween"] .camp.past{background:#1b1521}
+[data-thema="halloween"] .chip:not(.soon):not(.full):not(.few):not(.live){background:#2b2236;color:#d8f08a}
+[data-thema="halloween"] .bande{border-color:#f28c28}
+[data-thema="halloween"] .bande span{color:#ff9a3c}
+[data-thema="halloween"] .hero::before{background:linear-gradient(90deg,rgba(12,6,18,.95) 0%,rgba(26,10,36,.86) 40%,rgba(40,14,52,.62) 72%,rgba(120,50,20,.35) 100%)}
+[data-thema="halloween"] .signup::before,[data-thema="halloween"] .detail-hero::before{background:linear-gradient(90deg,rgba(12,6,18,.94),rgba(28,10,38,.8) 55%,rgba(40,14,52,.55))}
+[data-thema="halloween"] :is(.hero-bg,.signup .bg,.media .photo,.detail-hero) img{filter:saturate(.6) brightness(.82) contrast(1.06)}
+[data-thema="halloween"] .connect .logo-row.wide img{background:#f3eff7;border-radius:8px;padding:6px}
+[data-thema="halloween"] .pillar img{filter:drop-shadow(0 0 10px rgba(255,154,60,.25))}
+[data-thema="halloween"] .signup .deko.kopf{display:block;z-index:2;width:72%;aspect-ratio:230/200;left:14%;top:-33%;transform:rotate(-8deg);background-image:url(bilder/saison/hexenhut.svg)}
+[data-thema="halloween"] :is(.hero,.detail-hero) .deko.mond{display:block;width:150px;aspect-ratio:1;right:max(16px,calc(50% - 600px));top:20px;z-index:0;background-image:url(bilder/saison/mond.svg);opacity:.95}
+[data-thema="halloween"] :is(.hero,.detail-hero) .deko.fledermaus{display:block;width:74px;aspect-ratio:2;left:0;top:90px;z-index:1;background-image:url(bilder/saison/fledermaus.svg);animation:flattern 16s linear infinite;transform:translateX(-120px)}
+[data-thema="halloween"] :is(.hero,.detail-hero) .deko.f2{width:52px;top:150px;animation-delay:-7s;animation-duration:19s}
+@keyframes flattern{0%{transform:translate(-120px,0) scaleY(1)}10%{transform:translate(10vw,-20px) scaleY(.6)}20%{transform:translate(20vw,10px) scaleY(1)}30%{transform:translate(30vw,-14px) scaleY(.6)}40%{transform:translate(40vw,6px) scaleY(1)}50%{transform:translate(52vw,-18px) scaleY(.6)}60%{transform:translate(64vw,8px) scaleY(1)}70%{transform:translate(76vw,-10px) scaleY(.6)}80%{transform:translate(88vw,4px) scaleY(1)}90%,100%{transform:translate(110vw,-20px) scaleY(.6)}}
+[data-thema="halloween"] :is(.intro,.page) .deko.ecke{display:block;width:170px;top:0;background-image:url(bilder/saison/spinnennetz.svg)}
+[data-thema="halloween"] :is(.intro,.page) .deko.links{left:0}
+[data-thema="halloween"] :is(.intro,.page) .deko.rechts{right:0;left:auto;transform:scaleX(-1)}
+[data-thema="halloween"] :is(.intro,.page) .deko.spinne{display:block;right:max(30px,calc(50% - 470px));top:0;width:46px;aspect-ratio:60/200;background-image:url(bilder/saison/spinne.svg);transform-origin:50% 0;animation:baumeln 5s ease-in-out infinite;z-index:2}
+@keyframes baumeln{0%,100%{transform:translateY(-14px) rotate(3deg)}50%{transform:translateY(6px) rotate(-3deg)}}
+[data-thema="halloween"] :is(.pillars,.camps) .deko.netz{display:block;background-image:url(bilder/saison/spinnennetz.svg);opacity:.8}
+[data-thema="halloween"] .deko.kopf,[data-thema="halloween"] :is(.hero,.detail-hero) .deko.fledermaus{filter:drop-shadow(0 0 8px rgba(255,154,60,.45))}
+[data-thema="halloween"] .titel-deko .deko.figur{display:block;width:72px;aspect-ratio:150/180;background-image:url(bilder/saison/geist.svg);animation:schweben 4.5s ease-in-out infinite}
+@keyframes schweben{50%{transform:translateY(-10px) rotate(-3deg)}}
+@media (max-width:820px){
+  [data-thema="halloween"] .hero::before{background:linear-gradient(180deg,rgba(26,10,36,.6) 0%,rgba(14,6,20,.88) 42%,rgba(12,6,18,.96) 100%)}
+  [data-thema="halloween"] :is(.hero,.detail-hero) .deko.mond{width:96px;top:14px;right:12px}
+  [data-thema="halloween"] :is(.hero,.detail-hero) .deko.fledermaus{top:60px;width:54px}
+  [data-thema="halloween"] :is(.hero,.detail-hero) .deko.f2{top:110px;width:40px}
+}
+@media (max-width:760px){
+  [data-thema="halloween"] :is(.intro,.page) .deko.ecke{width:90px}
+  [data-thema="halloween"] :is(.intro,.page) .deko.spinne{width:24px;right:18px}
+  [data-thema="halloween"] .titel-deko .deko.figur{width:48px}
+  [data-thema="halloween"] .signup .deko.kopf{width:70%;top:-32%}
+}
+
+/* Black Week: nur Band oben und eine Ecke im Startbild */
+[data-thema="blackweek"] .bw-band{display:block;position:absolute;top:36px;right:-52px;width:230px;transform:rotate(45deg);background:#000;color:var(--lime);border-block:2px solid var(--lime);font-family:var(--head);font-weight:800;font-style:italic;font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;text-align:center;padding:5px 0;z-index:3;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+@media (max-width:820px){
+  [data-thema="winter"] :is(.hero,.detail-hero) .deko.schlitten{width:96px;bottom:4px}
+  [data-thema="blackweek"] .bw-band{top:18px;right:-66px;font-size:.9rem;padding:4px 0}
+}
+@media (max-width:1040px){
+  [data-thema="weihnachten"] .brand .deko.kopf{width:34px;height:25px;left:-10px;top:-9px}
+  [data-thema="winter"] .brand .deko.kopf{width:30px;height:26px;left:4px;top:-12px}
+  [data-thema="ostern"] .brand .deko.hinten{width:25px;height:29px;left:6px;top:-12px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .bande .track{white-space:normal}
+  [data-thema="winter"] :is(.hero,.detail-hero) .deko.schlitten{transform:none;left:auto;right:6%}
+  [data-thema="halloween"] :is(.hero,.detail-hero) .deko.fledermaus{transform:none;left:42%}
+  [data-thema="halloween"] :is(.hero,.detail-hero) .deko.f2{left:56%}
 }
 </style>
+<script>
+/* Saison-Design: wird vor dem ersten Anzeigen gesetzt, damit nichts springt.
+   Zeiträume werden jedes Jahr neu aus dem Datum berechnet. */
+(function(){
+  var THEMEN=["weihnachten","winter","ostern","halloween","blackweek","standard"];
+  function norm(v){
+    v=String(v||"").toLowerCase().replace(/[^a-zäöü]/g,"");
+    if(!v||v==="auto"||v==="automatisch") return "auto";
+    if(v==="blackweek"||v==="blackfriday") return "blackweek";
+    if(v==="aus"||v==="keins"||v==="normal") return "standard";
+    return THEMEN.indexOf(v)>=0?v:"auto";
+  }
+  function tag(j,m,t){return new Date(j,m-1,t)}
+  function plus(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+  /* Ostersonntag nach dem gregorianischen Kalender (gilt für jedes Jahr) */
+  function ostersonntag(j){
+    var a=j%19,b=Math.floor(j/100),c=j%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+        h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+    return tag(j,Math.floor((h+l-7*m+114)/31),((h+l-7*m+114)%31)+1);
+  }
+  /* Black Friday = Tag nach dem 4. Donnerstag im November */
+  function blackFriday(j){var w=tag(j,11,1).getDay();return tag(j,11,1+((4-w+7)%7)+22)}
+  function auto(h){
+    var j=h.getFullYear(),m=h.getMonth()+1,d=tag(j,m,h.getDate()),bf=blackFriday(j),o=ostersonntag(j);
+    if(d>=plus(bf,-4)&&d<=plus(bf,3)) return "blackweek";     /* Montag vor Black Friday bis Cyber Monday */
+    if(m===12) return "weihnachten";                           /* ganzer Dezember */
+    if(m<=2) return "winter";                                  /* Januar und Februar */
+    if(d>=plus(o,-14)&&d<=plus(o,1)) return "ostern";          /* 2 Wochen vor Ostersonntag bis Ostermontag */
+    if(m===10&&h.getDate()>=24) return "halloween";            /* 24. bis 31. Oktober */
+    return "standard";
+  }
+  var q=new URLSearchParams(location.search), heute=new Date(), md=/^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get("datum")||"");
+  if(md) heute=tag(+md[1],+md[2],+md[3]);
+  var gemerkt=null; try{gemerkt=JSON.parse(localStorage.getItem("coerver-design")||"null")}catch(e){}
+  var wahl=q.get("thema")?norm(q.get("thema")):norm(gemerkt&&gemerkt.thema);
+  document.documentElement.setAttribute("data-thema",wahl==="auto"?auto(heute):wahl);
+  window.SAISON={norm:norm,auto:auto,ostersonntag:ostersonntag,blackFriday:blackFriday,plus:plus,heute:heute,gemerkt:gemerkt,vorschau:q.get("thema"),vorschauText:q.get("text")};
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="testmodus" id="testmodus" hidden></div>
+<div class="saison" id="saison" role="note" hidden><span class="sr" id="saisonText"></span><div class="track" aria-hidden="true"></div></div>
 
 <div class="usp" role="note">
   <ul class="wrap">
@@ -474,6 +683,7 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="#/" aria-label="Coerver Coaching Sachsen, zur Startseite">
+      <span class="deko kopf" aria-hidden="true"></span><span class="deko hinten" aria-hidden="true"></span>
       <img src="bilder/logo-badge.webp" alt="" width="314" height="400">
       <span class="tag"><strong>Coerver Sachsen</strong><span>Die Technikschule</span></span>
     </a>
@@ -509,9 +719,17 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
         <div class="countdown" id="countdown" aria-live="off"></div>
       </div>
       <div class="hero-art">
-        <img src="bilder/camp-badge.webp" alt="Coerver Coaching Camp Abzeichen" width="600" height="600">
+        <div class="badge">
+          <span class="deko hinten" aria-hidden="true"></span>
+          <img src="bilder/camp-badge.webp" alt="Coerver Coaching Camp Abzeichen" width="600" height="600">
+          <span class="deko kopf" aria-hidden="true"></span><span class="deko unten" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
+    <span class="deko schlitten" aria-hidden="true"></span>
+    <span class="deko mond" aria-hidden="true"></span><span class="deko fledermaus f1" aria-hidden="true"></span><span class="deko fledermaus f2" aria-hidden="true"></span>
+    <span class="schneedecke" aria-hidden="true"></span>
+    <div class="bw-band" aria-hidden="true">Black Week</div>
   </section>
 
   <div class="bande" aria-hidden="true">
@@ -520,16 +738,19 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
       <span>Ballgefühl</span><span>Finten</span><span>1 gegen 1</span><span>Schnelligkeit</span><span>Durchsetzen</span><span>Teamgeist</span><span>Coerver Coaching Sachsen</span>
     </div>
   </div>
+  <div class="eiszapfen" aria-hidden="true"></div>
 
   <section class="intro">
+    <span class="deko ecke links" aria-hidden="true"></span><span class="deko ecke rechts" aria-hidden="true"></span><span class="deko spinne" aria-hidden="true"></span>
     <div class="wrap">
-      <img class="wordmark" src="bilder/logo-schrift.webp" alt="Coerver Coaching" width="900" height="169" loading="lazy">
+      <span class="wm"><img class="wordmark" src="bilder/logo-schrift-900.webp" srcset="bilder/logo-schrift-450.webp 450w, bilder/logo-schrift-900.webp 900w" sizes="(max-width:480px) 80vw, 360px" alt="Coerver Coaching" width="900" height="169" loading="lazy"><span class="deko kopf" aria-hidden="true"></span></span>
       <h2>Are you ready to play <em>the Coerver way?</em></h2>
       <p>Du bist zwischen 5 und 14 Jahren und willst in den Ferien richtig besser werden? In unseren Camps trainierst du Ballkontrolle, Finten und Schnelligkeit in kleinen Gruppen. Unsere Trainer achten dabei genauso auf Fairness, Teamgeist und Spaß am Spiel.</p>
     </div>
   </section>
 
   <section class="pillars" id="methode" aria-labelledby="pillars-title">
+    <span class="deko netz" aria-hidden="true"></span><span class="deko ei-klein" aria-hidden="true"></span>
     <div class="wrap">
       <div class="head">
         <div>
@@ -551,20 +772,23 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
   <section class="signup" aria-labelledby="signup-title">
     <div class="bg"><img src="bilder/foto-hero-1170.webp" srcset="bilder/foto-hero-640.webp 640w, bilder/foto-hero-1170.webp 1170w" sizes="100vw" alt="" width="1170" height="602" loading="lazy"></div>
     <div class="wrap">
-      <img class="wiggle" src="bilder/logo-badge.webp" alt="" width="314" height="400" loading="lazy">
+      <div class="wiggle"><span class="deko hinten" aria-hidden="true"></span><img src="bilder/logo-badge.webp" alt="" width="314" height="400" loading="lazy"><span class="deko kopf" aria-hidden="true"></span></div>
       <div>
         <h2 id="signup-title">Sicher dir jetzt deinen Platz <span>im nächsten Camp!</span></h2>
         <p>Die Gruppen sind klein. Wer sich früh anmeldet, ist sicher dabei.</p>
       </div>
       <a class="btn" href="#termine">Termine ansehen</a>
     </div>
+    <span class="schneedecke" aria-hidden="true"></span>
+    <div class="bw-band" aria-hidden="true">Black Week</div>
   </section>
+  <div class="eiszapfen" aria-hidden="true"></div>
 
   <section class="wrap rows">
     <div class="row">
       <div class="media">
         <div class="photo"><img src="bilder/foto-schuss-768.webp" srcset="bilder/foto-schuss-520.webp 520w, bilder/foto-schuss-768.webp 768w" sizes="(max-width:860px) 100vw, 560px" alt="Junge im orangen Coerver-Trikot schießt den Ball volley" width="768" height="576" loading="lazy"></div>
-        <img class="sticker stempel" src="bilder/no1-stempel.webp" alt="" width="700" height="460" loading="lazy">
+        <img class="sticker stempel" src="bilder/no1-stempel-700.webp" srcset="bilder/no1-stempel-400.webp 400w, bilder/no1-stempel-700.webp 700w" sizes="(max-width:860px) 42vw, 250px" alt="" width="700" height="460" loading="lazy">
       </div>
       <div class="text">
         <p class="kicker">Die Methode</p>
@@ -609,10 +833,11 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
   </section>
 
   <section class="camps" id="termine" aria-labelledby="termine-title">
+    <span class="deko netz" aria-hidden="true"></span>
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <h2 id="termine-title">Camps &amp; Events</h2>
+        <div class="titel-deko">
+          <h2 id="termine-title">Camps &amp; Events</h2><span class="deko figur" aria-hidden="true"></span>
         </div>
         <div class="filters" id="filters" role="group" aria-label="Nach Art filtern"></div>
       </div>
@@ -715,15 +940,17 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
 <!-- ================= FOTOS ================= -->
 <div class="view" id="view-fotos" hidden>
   <div class="wrap page">
+    <span class="deko ecke links" aria-hidden="true"></span><span class="deko ecke rechts" aria-hidden="true"></span><span class="deko spinne" aria-hidden="true"></span>
     <a class="back" href="#/"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Zur Startseite</a>
     <div class="foto-head">
       <div>
-        <h1 class="page-title">Camp-Fotos</h1>
+        <div class="titel-deko"><h1 class="page-title">Camp-Fotos</h1><span class="deko figur" aria-hidden="true"></span></div>
         <p class="muted" style="margin-top:14px">Gib den Zugangscode ein, den du nach dem Camp per E-Mail bekommen hast. Groß- und Kleinschreibung ist egal.</p>
       </div>
       <form class="code-form" id="codeForm" novalidate>
         <label>Zugangscode<input id="codeInput" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Dein Zugangscode" required></label>
         <button class="btn" type="submit" id="codeBtn">Fotos anzeigen</button>
+        <span class="deko kasten" aria-hidden="true"></span>
       </form>
     </div>
     <p class="form-note err" id="codeNote" role="alert" hidden style="margin-top:16px"></p>
@@ -750,9 +977,10 @@ footer .wordmark{width:220px;margin-bottom:16px;background:#fff;padding:10px 14p
 </main>
 
 <footer>
+  <span class="schneedecke" aria-hidden="true"></span>
   <div class="wrap cols">
     <div>
-      <img class="wordmark" src="bilder/logo-schrift.webp" alt="Coerver Coaching" width="900" height="169" loading="lazy">
+      <img class="wordmark" src="bilder/logo-schrift-900.webp" srcset="bilder/logo-schrift-450.webp 450w, bilder/logo-schrift-900.webp 900w" sizes="(max-width:480px) 80vw, 360px" alt="Coerver Coaching" width="900" height="169" loading="lazy">
       <p>Fußballcamps und Techniktraining nach der Coerver Methode in Sachsen.</p>
     </div>
     <div><h4>Camps</h4><ul><li><a href="#termine">Alle Termine</a></li><li><a href="#methode">Methode</a></li><li><a href="#faq">Häufige Fragen</a></li></ul></div>
@@ -799,7 +1027,7 @@ const EINSTELLUNGEN = {
 const BEISPIEL = {
   camps: [
     {titel:"Herbstcamp Großkmehlen", art:"Herbstcamp", ort:"Großkmehlen", adresse:"Am Viehweg 1, 01990 Großkmehlen", start:"2026-10-19", ende:"2026-10-21", uhrzeit:"", preis:149, alter:"5 bis 14", ausgebucht:false, anmeldelink:"", beschreibung:"Drei Tage Techniktraining nach der Coerver Methode in kleinen Gruppen.", produkte:{trinkflasche:8, cap:15, ball:25}},
-    {titel:"Ostercamp Dresden (Beispiel)", art:"Ostercamp", ort:"Dresden", adresse:"Beispielstraße 1, 01099 Dresden", start:"2027-03-29", ende:"2027-03-31", uhrzeit:"9:00 bis 15:00 Uhr", preis:149, alter:"5 bis 14", ausgebucht:false, anmeldelink:"", beschreibung:"Beispiel-Eintrag zum Testen. Vor dem Livegang löschen oder anpassen.", produkte:{trinkflasche:8, cap:15, ball:null}},
+    {titel:"Ostercamp Dresden (Beispiel)", art:"Ostercamp", ort:"Dresden", adresse:"Beispielstraße 1, 01099 Dresden", start:"2027-03-29", ende:"2027-03-31", uhrzeit:"9:00 bis 15:00 Uhr", preis:149, alter:"5 bis 14", ausgebucht:false, knapp:true, knappText:"Nur noch 4 Plätze frei", anmeldelink:"", beschreibung:"Beispiel-Eintrag zum Testen. Vor dem Livegang löschen oder anpassen.", produkte:{trinkflasche:8, cap:15, ball:null}},
     {titel:"Sommercamp TSV Reinhardtsgrimma", art:"Sommercamp", ort:"Glashütte", adresse:"Gartenstraße 8, 01768 Glashütte", start:"2027-07-12", ende:"2027-07-14", uhrzeit:"", preis:149, alter:"5 bis 14", ausgebucht:false, anmeldelink:"", beschreibung:"Sommercamp beim TSV Reinhardtsgrimma.", produkte:{trinkflasche:8, cap:15, ball:25}},
     {titel:"Coerver 1vs1 Liga", art:"1vs1 Liga", ort:"Dresden", adresse:"Sportforum Jägerpark, Dresden", start:"2026-08-16", ende:"2026-08-16", uhrzeit:"15:00 bis 17:00 Uhr", preis:null, alter:"", ausgebucht:false, anmeldelink:"", beschreibung:"Spieltag der Coerver 1vs1 Liga auf dem Borea-Kleinspielfeld.", produkte:{}},
   ],
@@ -857,17 +1085,100 @@ function status(c){
   if(e<t) return {key:"past",text:"Vorbei"};
   if(s<=t) return {key:"live",text:"Läuft gerade"};
   if(c.ausgebucht) return {key:"full",text:"Ausgebucht"};
+  if(c.knapp) return {key:"few",text:c.knappText||"Nur noch wenige Plätze"};
   const tage=Math.round((s-t)/864e5);
   if(tage<=21) return {key:"soon",text:tage===1?"Morgen geht's los":"In "+tage+" Tagen"};
   return {key:"open",text:"Anmeldung offen"};
 }
 const chip=st=>`<span class="chip ${st.key==="open"?"":esc(st.key)}">${esc(st.text)}</span>`;
 
+
+/* ---------- Saison-Design: Band oben und Schnee ---------- */
+const S=window.SAISON;
+function saisonTexte(thema,eigener){
+  const h=S.heute, m=h.getMonth()+1, t=h.getDate();
+  let liste;
+  if(thema==="weihnachten") liste=t>=27?["Guten Rutsch ins neue Jahr","Happy New Year","Bonne Année","Šťastný nový rok"]
+    :["Frohe Weihnachten","Merry Christmas","Joyeux Noël","Feliz Navidad","Buon Natale","Veselé Vánoce","Wesołych Świąt"];
+  else if(thema==="winter") liste=(m===1&&t<=6)?["Frohes neues Jahr","Happy New Year","Winterzeit"]
+    :["Winterzeit","Ballgefühl kennt keine Kälte","Jetzt die nächsten Camps entdecken"];
+  else if(thema==="ostern") liste=["Frohe Ostern","Happy Easter","Joyeuses Pâques","Buona Pasqua","Veselé Velikonoce"];
+  else if(thema==="halloween") liste=["Happy Halloween","Süßes oder Saures","Trick or Treat"];
+  else if(thema==="blackweek"){
+    const bf=S.blackFriday(h.getFullYear()), tagGleich=(a,b)=>a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+    liste=tagGleich(h,bf)?["Black Friday","Black Week"]:tagGleich(h,S.plus(bf,3))?["Cyber Monday","Black Week"]:["Black Week"];
+  }else liste=[];
+  if(eigener) liste=liste.length?[liste[0],eigener]:[eigener];
+  return liste;
+}
+function saisonBand(thema,eigener){
+  const band=$("#saison"), liste=saisonTexte(thema,eigener);
+  if(!liste.length){band.hidden=true;return}
+  let reihe=[]; while(reihe.length<10) reihe=reihe.concat(liste);
+  const html=reihe.map(x=>`<span>${esc(x)}</span>`).join("");
+  band.querySelector(".track").innerHTML=html+html;
+  band.style.setProperty("--dauer",Math.max(30,reihe.join("").length*0.42)+"s");
+  $("#saisonText").textContent=liste.join(". ");
+  band.hidden=false;
+}
+let schneeAus=null;
+function schnee(an){
+  if(schneeAus){schneeAus();schneeAus=null}
+  if(!an||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=document.createElement("canvas"); c.className="schnee"; c.setAttribute("aria-hidden","true"); document.body.appendChild(c);
+  const ctx=c.getContext("2d"); let w=0,h=0,flocken=[],lauf=true,zuletzt=0,raf=0;
+  const neu=oben=>{const r=1.2+Math.random()*2.6;return{x:Math.random()*w,y:oben?-8:Math.random()*h,r,vy:.3+r*.2,vx:(Math.random()-.5)*.25,ph:Math.random()*6.28,a:.6+Math.random()*.35}};
+  function groesse(){
+    const dpr=Math.min(window.devicePixelRatio||1,2); w=innerWidth; h=innerHeight;
+    c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(110,Math.max(26,w*h/15000)));
+    while(flocken.length<n) flocken.push(neu(false)); flocken.length=n;
+  }
+  function schritt(t){
+    if(!lauf) return;
+    const dt=zuletzt?Math.min(3,(t-zuletzt)/16.7):1; zuletzt=t;
+    ctx.clearRect(0,0,w,h);
+    for(const f of flocken){
+      f.ph+=.012*dt; f.y+=f.vy*dt; f.x+=(f.vx+Math.sin(f.ph)*.3)*dt;
+      if(f.y>h+8) Object.assign(f,neu(true));
+      if(f.x<-8) f.x=w+8; else if(f.x>w+8) f.x=-8;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.2832);
+      ctx.fillStyle="rgba(255,255,255,"+f.a+")"; ctx.fill();
+      ctx.lineWidth=.8; ctx.strokeStyle="rgba(110,140,175,"+(f.a*.5)+")"; ctx.stroke();
+    }
+    raf=requestAnimationFrame(schritt);
+  }
+  let tm; const beiGroesse=()=>{clearTimeout(tm);tm=setTimeout(groesse,150)};
+  const beiSicht=()=>{lauf=!document.hidden;zuletzt=0;cancelAnimationFrame(raf);if(lauf)raf=requestAnimationFrame(schritt)};
+  addEventListener("resize",beiGroesse); document.addEventListener("visibilitychange",beiSicht);
+  groesse(); raf=requestAnimationFrame(schritt);
+  schneeAus=()=>{lauf=false;cancelAnimationFrame(raf);removeEventListener("resize",beiGroesse);document.removeEventListener("visibilitychange",beiSicht);c.remove()};
+}
+/* design = Einstellung aus dem Sheet {thema, bannertext}; null = noch nicht geladen */
+function saisonAnwenden(design){
+  if(design){try{localStorage.setItem("coerver-design",JSON.stringify({thema:S.norm(design.thema),bannertext:String(design.bannertext||"")}))}catch(e){}}
+  const quelle=design||S.gemerkt||{};
+  let thema=S.vorschau?S.norm(S.vorschau):S.norm(quelle.thema);
+  if(thema==="auto") thema=S.auto(S.heute);
+  const eigener=String(S.vorschauText!=null?S.vorschauText:(quelle.bannertext||"")).trim().slice(0,120);
+  if(document.documentElement.getAttribute("data-thema")!==thema||!saisonAnwenden.fertig){
+    document.documentElement.setAttribute("data-thema",thema);
+    schnee(thema==="weihnachten"||thema==="winter");
+  }
+  saisonAnwenden.fertig=true;
+  saisonBand(thema,eigener);
+}
+window.__vorschau=function(thema,text,datum){
+  S.vorschau=thema||null; S.vorschauText=text; S.gemerkt=null;
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(datum||""); S.heute=m?new Date(+m[1],+m[2]-1,+m[3]):new Date();
+  saisonAnwenden(null); return document.documentElement.getAttribute("data-thema");
+};
+
 /* ---------- Daten laden ---------- */
 function normalisieren(c){
   return {titel:String(c.titel||""), art:String(c.art||"Camp"), ort:String(c.ort||""), adresse:String(c.adresse||""),
     start:String(c.start||""), ende:String(c.ende||c.start||""), uhrzeit:String(c.uhrzeit||""),
-    preis:(c.preis===""||c.preis==null||isNaN(+c.preis))?null:+c.preis, alter:String(c.alter||""), ausgebucht:!!c.ausgebucht,
+    preis:(c.preis===""||c.preis==null||isNaN(+c.preis))?null:+c.preis, alter:String(c.alter||""), ausgebucht:!!c.ausgebucht, knapp:!!(c.knapp||c.wenigePlaetze), knappText:String(c.knappText||"").slice(0,80),
     anmeldelink:sichererLink(c.anmeldelink), beschreibung:String(c.beschreibung||""), produkte:c.produkte||{}};
 }
 async function laden(){
@@ -888,6 +1199,7 @@ async function laden(){
     daten=BEISPIEL;
     const tm=$("#testmodus"); tm.textContent="Testmodus: Es werden Beispieldaten angezeigt, weil noch keine Google-Tabelle verbunden ist."; tm.hidden=false;
   }
+  if(url&&daten) saisonAnwenden(daten.design||{thema:"auto",bannertext:""});
   CAMPS=(daten&&daten.camps||[]).map(normalisieren).filter(c=>zuDatum(c.start));
   NEWS=(daten&&daten.news||[]).filter(n=>n&&n.titel);
   datenGeladen=true;
@@ -989,7 +1301,7 @@ function renderSuchdaten(){
       "url":basis+"#/camp/"+slug(c),"organizer":{"@type":"SportsOrganization","name":"Coerver Coaching Sachsen","url":"https://coerver-sachsen.de/"}};
     if(c.beschreibung) e.description=c.beschreibung;
     if(c.adresse||c.ort) e.location={"@type":"Place","name":c.ort||c.adresse,"address":c.adresse||c.ort};
-    if(c.preis!=null) e.offers={"@type":"Offer","price":String(c.preis),"priceCurrency":"EUR","availability":c.ausgebucht?"https://schema.org/SoldOut":"https://schema.org/InStock","url":c.anmeldelink||basis+"#/camp/"+slug(c)};
+    if(c.preis!=null) e.offers={"@type":"Offer","price":String(c.preis),"priceCurrency":"EUR","availability":c.ausgebucht?"https://schema.org/SoldOut":c.knapp?"https://schema.org/LimitedAvailability":"https://schema.org/InStock","url":c.anmeldelink||basis+"#/camp/"+slug(c)};
     return e;
   });
   const t=document.createElement("script"); t.type="application/ld+json"; t.id="ld-camps";
@@ -1018,6 +1330,7 @@ function renderCamp(id){
       <p class="prod-note">${auswahl?"Wähle aus, was du dazu möchtest. Deine Auswahl wird in die Anmeldung übernommen.":"Die Extras wählst du bei der Anmeldung direkt mit aus."}</p>
     </section>`:"";
   let aktion;
+  const knapp=st.key==="few"?`<p class="knapp">${c.knappText?esc(c.knappText):"Nur noch wenige Plätze frei. Jetzt schnell anmelden!"}</p>`:"";
   if(past) aktion=`<p class="sum">Dieses Camp ist vorbei. Warst du dabei? Mit deinem Zugangscode kannst du die Fotos herunterladen.</p><a class="btn dark" href="#/fotos">Fotos ansehen</a>`;
   else if(c.ausgebucht) aktion=`<span class="btn" aria-disabled="true">Ausgebucht</span><a class="btn line" href="#kontakt" data-anmeldung="${esc(c.titel)}" data-thema="Warteliste">Auf die Warteliste</a>`;
   else if(c.anmeldelink) aktion=`<a class="btn" href="${esc(c.anmeldelink)}" target="_blank" rel="noopener">Jetzt anmelden ${IC.ext}</a><p class="sum">Die Anmeldung öffnet sich in einem neuen Fenster.</p>`;
@@ -1032,6 +1345,8 @@ function renderCamp(id){
       <h1 class="page-title">${esc(c.titel)}</h1>
       <div class="chips">${chip(st)}</div>
     </div>
+    <span class="deko schlitten" aria-hidden="true"></span><span class="deko mond" aria-hidden="true"></span><span class="deko fledermaus f1" aria-hidden="true"></span><span class="deko fledermaus f2" aria-hidden="true"></span><span class="deko ei-klein" aria-hidden="true"></span>
+    <span class="schneedecke" aria-hidden="true"></span><div class="bw-band" aria-hidden="true">Black Week</div>
   </section>
   <div class="wrap detail-grid">
     <div class="detail-main">
@@ -1055,7 +1370,7 @@ function renderCamp(id){
         ${c.alter?`<div>${IC.kid}<span><dt>Alter</dt><dd>${esc(c.alter)} Jahre</dd></span></div>`:""}
       </dl>
       ${c.preis!=null&&!past?`<div class="big-price">${esc(euro(c.preis))}<small> pro Kind</small></div>`:""}
-      ${aktion}
+      ${knapp}${aktion}
     </aside>
   </div>`;
 
@@ -1343,8 +1658,62 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.cont
 
 $("#year").textContent=new Date().getFullYear();
 renderKontakt();
+saisonAnwenden(null);
 route();
 laden();
+})();
+</script>
+<style>
+#tl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:400;background:rgba(11,12,10,.94);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;width:min(980px,calc(100vw - 20px))}
+#tl .r{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#tl .r::-webkit-scrollbar{display:none}
+#tl button{flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+#tl button[aria-pressed="true"]{background:#8db31e;border-color:#8db31e;color:#0b0c0a}
+#tl .z2{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;color:rgba(255,255,255,.75)}
+#tl input{background:#1d2022;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 8px;font:inherit;min-width:0}
+#tl input[type=text]{flex:1 1 180px}
+#tl .info{margin-left:auto;color:#a3c92a}
+#tl .zu{position:absolute;top:-10px;right:-6px;width:26px;height:26px;border-radius:50%;padding:0;background:#0b0c0a;line-height:1}
+#tlAuf{position:fixed;right:12px;bottom:12px;z-index:400;display:none;border:0;border-radius:999px;background:#8db31e;color:#0b0c0a;font:700 13px system-ui,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+footer{padding-bottom:150px}
+@media (max-width:640px){#tl .info{width:100%;margin-left:0}footer{padding-bottom:190px}}
+</style>
+<div id="tl" role="region" aria-label="Testleiste Saison-Designs">
+  <button class="zu" id="tlZu" aria-label="Testleiste ausblenden">×</button>
+  <div class="r" id="tlThemen">
+    <button data-t="">Automatisch</button><button data-t="standard">Standard</button><button data-t="weihnachten">Weihnachten</button><button data-t="winter">Winter</button><button data-t="ostern">Ostern</button><button data-t="halloween">Halloween</button><button data-t="blackweek">Black Week</button>
+  </div>
+  <div class="r" id="tlSeiten" style="margin-top:8px">
+    <span style="align-self:center;color:rgba(255,255,255,.7);margin-right:4px">Seite:</span><button data-s="start">Startseite</button><button data-s="camp">Camp-Seite</button><button data-s="fotos">Fotos-Seite</button>
+  </div>
+  <div class="z2">
+    <label>Datum <input type="date" id="tlDatum"></label>
+    <input type="text" id="tlText" maxlength="120" placeholder="Bannertext testen, z. B. -20 % auf alle Caps">
+    <span class="info" id="tlInfo"></span>
+  </div>
+</div>
+<button id="tlAuf">Testleiste</button>
+<script>
+(function(){
+  var wahl="", namen={standard:"Standard",weihnachten:"Weihnachten",winter:"Winter",ostern:"Ostern",halloween:"Halloween",blackweek:"Black Week"};
+  var d=document.getElementById("tlDatum"), t=document.getElementById("tlText"), info=document.getElementById("tlInfo");
+  var h=new Date(); d.value=h.getFullYear()+"-"+String(h.getMonth()+1).padStart(2,"0")+"-"+String(h.getDate()).padStart(2,"0");
+  function los(){
+    var aktiv=window.__vorschau(wahl,t.value,d.value);
+    document.querySelectorAll("#tlThemen button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===wahl)});
+    info.textContent=wahl?"Fest gewählt: "+namen[aktiv]:"Automatik am "+d.value.split("-").reverse().join(".")+": "+namen[aktiv];
+  }
+  document.getElementById("tlThemen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;wahl=b.dataset.t;los()});
+  d.addEventListener("change",function(){wahl="";los()}); t.addEventListener("input",los);
+  document.getElementById("tlSeiten").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.s==="start") location.hash="#/";
+    else if(b.dataset.s==="fotos") location.hash="#/fotos";
+    else{var a=document.querySelector('a[href^="#/camp/"]'); if(a) location.hash=a.getAttribute("href");}
+    setTimeout(function(){window.scrollTo(0,0)},50);
+  });
+  document.getElementById("tlZu").onclick=function(){document.getElementById("tl").style.display="none";document.getElementById("tlAuf").style.display="block"};
+  document.getElementById("tlAuf").onclick=function(){document.getElementById("tl").style.display="";this.style.display="none"};
+  los();
 })();
 </script>
 </body>
