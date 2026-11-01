@@ -26,6 +26,8 @@
 @font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(schriften/barlow-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(schriften/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(schriften/barlow-latin-700-normal.woff2) format("woff2")}
+/* Halloween-Schrift: wird nur geladen, wenn das Halloween-Design aktiv ist */
+@font-face{font-family:"Creepster";font-style:normal;font-weight:400;font-display:swap;src:url(schriften/creepster-latin-400-normal.woff2) format("woff2")}
 
 :root{
   --black:#0b0c0a; --ink:#16181a; --lime:#8db31e; --lime-hi:#a3c92a; --lime-dark:#5f7b0f; --lime-soft:#eef5d6;
@@ -568,6 +570,7 @@ footer>.schneedecke{top:-22px}
 [data-thema="blackweek"] .signup .bw-band{display:block}
 
 /* Halloween: ganze Seite dunkler */
+[data-thema="halloween"] :is(h1,h2,.bande span,.saison .track,.page-title){font-family:"Creepster",var(--head);font-weight:400;font-style:normal;letter-spacing:1px}
 [data-thema="halloween"]{--white:#17121d;--paper:#1f1828;--ink:#eee8f5;--muted:#b9afc7;--line:#3a2f48;--lime-soft:#2a2234;--lime-dark:#ff9a3c;color-scheme:dark}
 [data-thema="halloween"] body{background:radial-gradient(1200px 600px at 50% 0,rgba(110,40,140,.18),transparent) ,var(--white)}
 [data-thema="halloween"] header.site{border-bottom-color:#2c2238}
