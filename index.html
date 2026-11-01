@@ -489,12 +489,12 @@ footer>.schneedecke{top:-22px}
 
 /* Weihnachten: Weihnachtsmütze auf den Logos, Schnee, verschneite Kanten und Knöpfe */
 [data-thema="weihnachten"] .deko.kopf{display:block;z-index:2;background-image:url(bilder/saison/muetze-weihnachten.svg)}
-[data-thema="weihnachten"] .brand .deko.kopf{width:42px;height:31px;left:-13px;top:-14px;transform:rotate(-24deg)}
+[data-thema="weihnachten"] .brand .deko.kopf{width:38px;height:28px;left:-17px;top:-13px;transform:rotate(-38deg)}
 [data-thema="weihnachten"] .badge .deko.kopf{width:50%;aspect-ratio:230/170;right:-13%;top:-17%;transform:rotate(22deg)}
-[data-thema="weihnachten"] .wm .deko.kopf{width:19%;aspect-ratio:230/170;left:-6%;top:-38%;transform:rotate(-20deg)}
+[data-thema="weihnachten"] .wm .deko.kopf{width:22%;aspect-ratio:230/170;left:12%;top:-62%;transform:rotate(-10deg)}
 /* Winter: Bommelmütze und Schlitten */
 [data-thema="winter"] .deko.kopf{display:block;z-index:2;background-image:url(bilder/saison/muetze-winter.svg)}
-[data-thema="winter"] .brand .deko.kopf{width:36px;height:31px;left:5px;top:-15px}
+[data-thema="winter"] .brand .deko.kopf{width:33px;height:28.5px;left:-12px;top:-14px;transform:rotate(-36deg)}
 [data-thema="winter"] .badge .deko.kopf{width:46%;aspect-ratio:220/190;left:27%;top:-19%}
 [data-thema="winter"] :is(.hero,.detail-hero) .deko.schlitten{display:block;width:130px;aspect-ratio:260/140;left:0;bottom:6px;z-index:3;background-image:url(bilder/saison/schlitten.svg);animation:rodeln 24s linear infinite;transform:translateX(105vw)}
 @keyframes rodeln{0%{transform:translateX(105vw)}48%,100%{transform:translateX(-160px)}}
@@ -535,22 +535,24 @@ footer>.schneedecke{top:-22px}
 :is(.intro,.page) .deko.links{left:max(12px,calc(50% - 560px))}
 :is(.intro,.page) .deko.rechts{right:max(12px,calc(50% - 560px))}
 .titel-deko{position:relative;width:fit-content;max-width:100%}
-.titel-deko .deko.figur{left:calc(100% + 16px);bottom:-4px;width:84px;z-index:2}
+.titel-deko .deko.figur{left:auto;right:0;bottom:-4px;width:84px;z-index:2}
+:is([data-thema="weihnachten"],[data-thema="winter"],[data-thema="ostern"],[data-thema="halloween"]) .titel-deko{padding-right:104px}
 .camps .deko.netz,.pillars .deko.netz{top:0;width:190px;aspect-ratio:1;z-index:0}
 .pillars .deko.netz{left:0}
 .camps .deko.netz{right:0;transform:scaleX(-1)}
 @media (max-width:760px){
   :is(.intro,.page) .deko.ecke{width:74px;top:10px}
-  .titel-deko .deko.figur{width:56px;left:calc(100% + 10px)}
+  .titel-deko .deko.figur{width:56px}
+  :is([data-thema="weihnachten"],[data-thema="winter"],[data-thema="ostern"],[data-thema="halloween"]) .titel-deko{padding-right:70px}
   .camps .deko.netz,.pillars .deko.netz{width:110px}
 }
 /* Weihnachten */
-[data-thema="weihnachten"] .signup .deko.kopf{width:78%;aspect-ratio:230/170;left:-24%;top:-20%;transform:rotate(-24deg)}
+[data-thema="weihnachten"] .signup .deko.kopf{width:84%;aspect-ratio:230/170;left:-31%;top:-25%;transform:rotate(-38deg)}
 [data-thema="weihnachten"] :is(.intro,.page) .deko.ecke{display:block;top:0;background-image:url(bilder/saison/kugeln.svg);aspect-ratio:240/230}
 [data-thema="weihnachten"] :is(.intro,.page) .deko.rechts{transform:scaleX(-1)}
 [data-thema="weihnachten"] .titel-deko .deko.figur{display:block;aspect-ratio:180/170;background-image:url(bilder/saison/geschenk.svg)}
 /* Winter */
-[data-thema="winter"] .signup .deko.kopf{width:66%;aspect-ratio:220/190;left:17%;top:-30%}
+[data-thema="winter"] .signup .deko.kopf{width:72%;aspect-ratio:220/190;left:-25%;top:-25%;transform:rotate(-36deg)}
 [data-thema="winter"] .eiszapfen{display:block}
 [data-thema="winter"] :is(.intro,.page) .deko.ecke{display:block;width:110px;top:40px;background-image:url(bilder/saison/flocke-blau.svg);opacity:.75;animation:drehen 40s linear infinite}
 [data-thema="winter"] :is(.intro,.page) .deko.rechts{width:76px;top:90px}
@@ -613,8 +615,8 @@ footer>.schneedecke{top:-22px}
   [data-thema="blackweek"] .bw-band{top:18px;right:-66px;font-size:.9rem;padding:4px 0}
 }
 @media (max-width:1040px){
-  [data-thema="weihnachten"] .brand .deko.kopf{width:34px;height:25px;left:-10px;top:-9px}
-  [data-thema="winter"] .brand .deko.kopf{width:30px;height:26px;left:4px;top:-12px}
+  [data-thema="weihnachten"] .brand .deko.kopf{width:31px;height:23px;left:-14px;top:-10px}
+  [data-thema="winter"] .brand .deko.kopf{width:27px;height:23px;left:-10px;top:-11px;transform:rotate(-36deg)}
   [data-thema="ostern"] .brand .deko.hinten{width:25px;height:29px;left:6px;top:-12px}
 }
 
@@ -1154,6 +1156,36 @@ function schnee(an){
   groesse(); raf=requestAnimationFrame(schritt);
   schneeAus=()=>{lauf=false;cancelAnimationFrame(raf);removeEventListener("resize",beiGroesse);document.removeEventListener("visibilitychange",beiSicht);c.remove()};
 }
+
+/* Halloween: feste Texte mit Grusel-Dreh (Daten aus der Tabelle bleiben unverändert) */
+const HALLOWEEN_TEXTE=[
+  ["#hero-title","Ballgefühl mit Gänsehaut. <span>Keine Angst im 1 gegen 1.</span>"],
+  [".usp li:nth-child(2)","Trikot und Verpflegung inklusive. Süßes statt Saures"],
+  [".intro h2","Are you brave enough to play <em>the Coerver way?</em>"],
+  ["#pillars-title","Fünf schaurig gute Bausteine"],
+  ["#signup-title","Sicher dir deinen Platz, <span>bevor er verschwindet wie ein Geist!</span>"],
+  ["#termine-title","Schaurig gute Camps &amp; Events"],
+  ["#news-title","Neuigkeiten aus der Gruselküche"],
+  ["#fotoband-title","Fotos vom Camp herunterladen, garantiert geisterfrei"],
+  ["#faq-title","Häufige Fragen, keine Schauergeschichten"],
+  ["#kontakt-title","Wir sind für dich da, sogar zur Geisterstunde"],
+  ["#connect-title","Stay connected, stay spooky"]
+];
+const HALLOWEEN_WOERTER={
+  "Die Nummer 1 für Fußballtechnik":"Schaurig gut: die Nummer 1 für Fußballtechnik",
+  "Lizenzierte Coerver Coaches":"Lizenzierte Coerver Coaches, garantiert keine Vampire",
+  "Ballgefühl":"Ballgefühl mit Gänsehaut","Finten":"Finten zum Fürchten","1 gegen 1":"1 gegen 1 ohne Angst",
+  "Schnelligkeit":"Schnell wie ein Geist","Durchsetzen":"Durchsetzen ohne Zittern","Teamgeist":"Teamgeist, der einzig gute Geist"
+};
+let halloweenZiele=null;
+function halloweenTexte(an){
+  if(!halloweenZiele){
+    halloweenZiele=[];
+    HALLOWEEN_TEXTE.forEach(([sel,neu])=>{const el=document.querySelector(sel);if(el)halloweenZiele.push([el,el.innerHTML,neu])});
+    document.querySelectorAll(".rows h2, .bande .track span").forEach(el=>{const t=el.textContent.trim();if(HALLOWEEN_WOERTER[t])halloweenZiele.push([el,el.innerHTML,esc(HALLOWEEN_WOERTER[t])])});
+  }
+  halloweenZiele.forEach(([el,alt,neu])=>{el.innerHTML=an?neu:alt});
+}
 /* design = Einstellung aus dem Sheet {thema, bannertext}; null = noch nicht geladen */
 function saisonAnwenden(design){
   if(design){try{localStorage.setItem("coerver-design",JSON.stringify({thema:S.norm(design.thema),bannertext:String(design.bannertext||"")}))}catch(e){}}
@@ -1166,6 +1198,7 @@ function saisonAnwenden(design){
     schnee(thema==="weihnachten"||thema==="winter");
   }
   saisonAnwenden.fertig=true;
+  halloweenTexte(thema==="halloween");
   saisonBand(thema,eigener);
 }
 window.__vorschau=function(thema,text,datum){
